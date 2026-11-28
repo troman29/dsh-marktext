@@ -164,29 +164,3 @@ test('a quote goes into the session draft through the conversation facade', asyn
     undefined,
   )
 })
-
-test('a saved file maps back to a DSH resource address', async () => {
-  const { module } = await loadPlugin()
-  const { toResourceAddress } = module.__test
-
-  assert.equal(
-    toResourceAddress('/ws/notes/plan.pdf', 's1', '/ws'),
-    'dsh-resource://file/session/s1/notes/plan.pdf',
-  )
-  assert.equal(
-    toResourceAddress('/ws/a b/plan-1.pdf', 's1', '/ws'),
-    'dsh-resource://file/session/s1/a%20b/plan-1.pdf',
-  )
-  assert.equal(
-    toResourceAddress('/other/plan.pdf', 's1', '/ws'),
-    'dsh-resource://file/absolute/other/plan.pdf',
-  )
-  assert.equal(toResourceAddress('/ws/plan.pdf', undefined, undefined), 'dsh-resource://file/absolute/ws/plan.pdf')
-  assert.equal(toResourceAddress('', 's1', '/ws'), undefined)
-
-  // Windows 分隔符也认
-  assert.equal(
-    toResourceAddress('C:\\ws\\notes\\plan.pdf', 's1', 'C:\\ws'),
-    'dsh-resource://file/session/s1/notes/plan.pdf',
-  )
-})

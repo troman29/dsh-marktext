@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "MarkText 编辑器",
-    "description": "用 MarkText 的所见即所得内核（muya）在右侧栏编辑 Markdown：标题、表格、公式、图表直接按渲染结果编辑，保存带版本守卫。"
+    "description": "在右侧栏编辑 Markdown。保存时遵循当前会话的文件策略并检查文件版本。"
   }
 }
