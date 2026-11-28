@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "MarkText Editor",
-    "description": "Edit Markdown in the right sidebar with MarkText's WYSIWYG engine (muya): rendered headings, tables, math and diagrams, saved back with a version guard."
+    "title": "MarkText editor",
+    "description": "Edit Markdown in the right sidebar. Saves use the current session file policy and check the file version."
   }
 }

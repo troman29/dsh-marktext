@@ -15,6 +15,7 @@ concurrency:
 
 jobs:
   publish:
+    if: github.repository == 'Roland0511/dsh-marktext'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
