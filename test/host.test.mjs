@@ -12,7 +12,6 @@ const SESSION = { id: 's1' }
 
 function fakeHost(options) {
   return createHost({
-    connection: { requestRejection: () => undefined },
     sessions: { get: (id) => id === SESSION.id ? SESSION : undefined },
     sandboxPolicy: { resolve: () => ({ mode: 'workspace-write', workspaceRoot: '/ws' }) },
     log: { warn() {} },
@@ -208,7 +207,6 @@ test('apply mounts a prefix route and cleans up on dispose', async () => {
   const routes = []
   const cleanups = []
   const ctx = {
-    connection: { requestRejection: (request) => request.headers.origin ? 403 : 401 },
     fs: fakeFs({ '/ws/a.md': '# a' }),
     logger: { info() {}, warn() {} },
     webServer: {
@@ -229,15 +227,7 @@ test('apply mounts a prefix route and cleans up on dispose', async () => {
   assert.equal(routes.length, 1)
   assert.equal(routes[0].kind, 'prefix')
   assert.equal(routes[0].path, '/dsh-marktext')
-  const mounted = { handle: routes[0].handler }
-  for (const { path, method, headers, status } of [
-    { path: '/dsh-marktext/api/diag', method: 'GET', status: 401 },
-    { path: '/dsh-marktext/renderer/index.html', method: 'GET', status: 401 },
-    { path: '/dsh-marktext/api/save', method: 'POST', headers: { origin: 'https://other.invalid' }, status: 403 },
-  ]) {
-    const response = await call(mounted, path, method, undefined, headers)
-    assert.equal(response.statusCode, status)
-  }
+  assert.equal(routes[0].auth, 'required')
 
   for (const cleanup of cleanups) cleanup?.()
   assert.equal(ctx.disposedRoute, true)
